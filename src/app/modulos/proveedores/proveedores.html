@@ -1,0 +1,122 @@
+<div class="page">
+  <h1 class="title">Proveedores</h1>
+  <p class="sub">Directorio de proveedores y distribuidores</p>
+
+  <!-- Tarjetas dinámicas superiores -->
+  <div class="cards-top">
+    <div class="card">
+      <div>
+        <div class="card-title">TOTAL PROVEEDORES</div>
+        <div class="card-value">{{ totalProveedores }}</div>
+        <div class="card-sub">Registrados</div>
+      </div>
+      <div class="card-icon pink">🏭</div>
+    </div>
+    <div class="card">
+      <div>
+        <div class="card-title">CIUDADES</div>
+        <div class="card-value">{{ totalCiudades }}</div>
+        <div class="card-sub">Cobertura nacional</div>
+      </div>
+      <div class="card-icon green">🗺️</div>
+    </div>
+    <div class="card">
+      <div>
+        <div class="card-title">CATEGORÍAS</div>
+        <div class="card-value">{{ totalCategorias }}</div>
+        <div class="card-sub">Líneas de producto</div>
+      </div>
+      <div class="card-icon purple">🏷️</div>
+    </div>
+  </div>
+
+  <div class="cards-bottom">
+    <div class="card" style="width: 280px;">
+      <div>
+        <div class="card-title">ACTIVOS ESTE MES</div>
+        <div class="card-value">{{ activosMes }}</div>
+        <div class="card-sub">Con órdenes</div>
+      </div>
+      <div class="card-icon green-light">✅</div>
+    </div>
+  </div>
+
+  <!-- Tabla de proveedores -->
+  <div class="tabla-wrap">
+    <div class="tabla-header" style="display: flex; justify-content: space-between; align-items: center;">
+      <b>Lista de Proveedores</b>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" (click)="cargar()" style="background: #10b981; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">🔄 Consultar / Refrescar</button>
+        <button type="button" (click)="abrirModal()" class="btn-add">+ Agregar Proveedor</button>
+      </div>
+    </div>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>RAZÓN SOCIAL</th>
+          <th>DIRECCIÓN</th>
+          <th>TELÉFONO</th>
+          <th>EMAIL</th>
+          <th style="text-align: center;">ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of proveedores">
+          <td class="id">{{ p.id_proveedor }}</td>
+          <td><b>{{ p.razon_social }}</b></td>
+          <td>{{ p.direccion }}</td>
+          <td>{{ p.telefono }}</td>
+          <td class="muted">{{ p.email }}</td>
+          <td style="text-align: center; display: flex; gap: 8px; justify-content: center;">
+            <button type="button" (click)="editar(p)" style="background: #3b82f6; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Editar</button>
+            <button type="button" (click)="eliminar(p)" style="background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="proveedores.length === 0">
+          <td colspan="6" style="text-align: center; padding: 20px;" class="muted">
+            Bienvenido a la lista de proveedores. ¡Agrega uno nuevo!
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal para Registrar o Editar Proveedor -->
+<div *ngIf="mostrarModal" class="modal-bg" (click)="cerrarModal()">
+  <div class="modal" (click)="$event.stopPropagation()" style="max-width: 500px; padding: 20px;">
+    <div class="modal-head" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+      <b style="font-size: 18px;">{{ editando ? 'Editar Proveedor' : 'Nuevo Proveedor' }}</b>
+      <button type="button" (click)="cerrarModal()" class="x" style="background:none; border:none; font-size:16px; cursor:pointer;">✕</button>
+    </div>
+    
+    <div class="modal-body">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <label>Razón Social / Empresa *</label>
+        <input type="text" [(ngModel)]="nuevo.razon_social" name="razon_social" placeholder="Ej: Distribuidora ABC" class="form-control" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+
+        <label>Dirección</label>
+        <input type="text" [(ngModel)]="nuevo.direccion" name="direccion" placeholder="Dirección física" class="form-control" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+
+        <label>Teléfono</label>
+        <input type="text" [(ngModel)]="nuevo.telefono" name="telefono" placeholder="3001234567" class="form-control" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+
+        <label>Email</label>
+        <input type="email" [(ngModel)]="nuevo.email" name="email" placeholder="correo@empresa.com" class="form-control" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+      </div>
+
+     <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+  <button type="button" (click)="cerrarModal()" style="padding: 8px 15px; background: #ccc; border: none; border-radius: 4px; cursor: pointer;">Cancelar</button>
+  
+ <button type="button" 
+        (click)="guardar()" 
+        [disabled]="guardandoEnProceso" 
+        class="btn-save" 
+        style="padding: 8px 15px; background: #7c3aed; color: white; border: none; border-radius: 4px; cursor: pointer;">
+  {{ guardandoEnProceso ? 'Guardando...' : 'Guardar Proveedor' }}
+</button>
+</div>
+    </div>
+  </div>
+</div>

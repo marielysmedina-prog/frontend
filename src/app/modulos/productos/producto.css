@@ -1,0 +1,59 @@
+.page{background:#FFF6E0; min-height:100vh; padding:24px; font-family:Arial,sans-serif;}
+.title{font-size:22px; font-weight:900; margin:0; color:#1a1a2e;}
+.sub{font-size:13px; color:#9ca3af; margin:4px 0 18px 0;}
+.cards-top{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:16px;}
+.cards-bottom{margin-bottom:20px;}
+.card{background:#fff; border-radius:16px; padding:18px; display:flex; justify-content:space-between; border:1px solid #fff0d0; box-shadow:0 1px 3px rgba(0,0,0,0.06);}
+.card.small{width:300px;}
+.kpi{font-size:10px; font-weight:800; color:#9ca3af;}
+.val{font-size:22px; font-weight:900; margin-top:4px;}
+.hint{font-size:12px; color:#9ca3af; margin-top:2px;}
+.icon{width:40px; height:40px; background:#FFF0F6; border-radius:12px; display:flex; align-items:center; justify-content:center;}
+.icon.box{background:#FFF7E0;} .icon.money{background:#E6FFED;} .icon.alert{background:#FFE9E9;}
+.catalog-wrap{background:#fff; border-radius:16px; border:1px solid #fff0d0; overflow:hidden;}
+.catalog-header{padding:18px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #fef3c7;}
+.btn-add{background:#D8A0C8; color:#fff; border:none; padding:10px 22px; border-radius:22px; font-weight:800; cursor:pointer;}
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; padding:20px; background:#fffaf0;}
+.prod-card{background:#fff; border:1px solid #f3f4f6; border-radius:16px; padding:16px;}
+.prod-top{display:flex; gap:12px; align-items:center;}
+.prod-img{width:48px; height:48px; background:#faf5ff; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px;}
+.prod-name{font-weight:800; font-size:13px;}
+.prod-code{font-size:11px; color:#9ca3af;}
+.prod-mid{display:flex; justify-content:space-between; align-items:center; margin-top:14px;}
+.badge{padding:6px 12px; border-radius:20px; font-size:11px; font-weight:700; background:#f3f4f6;}
+.price{font-weight:900; color:#D14D8B; font-size:14px;}
+.prod-bottom{display:flex; justify-content:space-between; align-items:center; margin-top:12px;}
+.stock{font-size:12px; color:#6b7280;}
+.stock.low{color:#c2410c; font-weight:700;}
+.btn-edit{border:1px solid #e5e7eb; background:#fff; padding:6px 14px; border-radius:20px; font-size:12px; cursor:pointer;}
+
+/* MODAL GRANDE */
+.modal-bg{position:fixed; inset:0; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:9999; padding:20px;}
+.modal-large{background:#fff; width:560px; max-height:90vh; overflow-y:auto; border-radius:20px;}
+.modal-head{padding:20px 24px; display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:16px; border-bottom:1px solid #f3f4f6; position:sticky; top:0; background:#fff; z-index:2;}
+.x{border:none; background:#f3f4f6; width:32px; height:32px; border-radius:10px; cursor:pointer; font-size:16px;}
+.modal-body{padding:24px;}
+.section-title{font-size:14px; font-weight:900; color:#1a1a2e; margin:20px 0 12px 0;}
+.section-title:first-child{margin-top:0;}
+.label{font-size:12px; font-weight:700; color:#374151; display:block; margin-bottom:6px; margin-top:12px;}
+.input{width:100%; padding:12px 14px; border:1px solid #e5e7eb; border-radius:10px; outline:none; font-size:13px; box-sizing:border-box;}
+.input:focus{border-color:#D8A0C8; box-shadow:0 0 0 3px #FDF2F8;}
+.row-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.col{display:flex; flex-direction:column;}
+.input-icon{display:flex; align-items:center; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; padding-left:12px;}
+.input-icon span{font-weight:700; color:#6b7280; font-size:14px;}
+.input-icon input{border:none; outline:none; padding:12px 10px; width:100%; font-size:13px;}
+.help{font-size:11px; color:#9ca3af; margin-top:6px; line-height:1.3;}
+.modal-actions{display:flex; gap:12px; margin-top:28px;}
+.btn-cancel{flex:1; background:#fff; border:1px solid #e5e7eb; padding:12px; border-radius:12px; font-weight:800; cursor:pointer;}
+.btn-save{flex:1; background:#D8A0C8; color:#fff; border:none; padding:12px; border-radius:12px; font-weight:900; cursor:pointer;}
+
+/* === ARREGLO DEFINITIVO TABLA - MISMO MODELO BONITO - PARA QUE NO SE PEGUE === */
+#tabla{ display:block !important; width:100%; padding:20px; background:#fffaf0; }
+#tabla .table-responsive{ display:block; width:100%; overflow-x:auto; background:#fff; border-radius:16px; border:1px solid #f3f4f6; }
+#tabla table{ display:table !important; width:100% !important; border-collapse:collapse !important; }
+#tabla thead{ display:table-header-group !important; }
+#tabla tbody{ display:table-row-group !important; }
+#tabla tr{ display:table-row !important; }
+#tabla th, #tabla td{ display:table-cell !important; padding:12px 14px !important; border-bottom:1px solid #fef3c7 !important; text-align:left; font-size:13px; }
+#tabla th{ background:#fff; color:#9ca3af; font-size:11px; font-weight:800; border-bottom:2px solid #fef3c7 !important; }

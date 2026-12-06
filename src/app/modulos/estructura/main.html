@@ -1,0 +1,55 @@
+<!-- ================= INICIO app.html - FIX DEFINITIVO SIN TAILWIND ================= -->
+<style>
+  .layout{display:flex; min-height:100vh; font-family:Arial,sans-serif; background:#FFF7E6;}
+  .sidebar{width:250px; background:#fff; border-right:1px solid #eee; padding:20px; display:flex; flex-direction:column; justify-content:space-between;}
+  .logo{display:flex; gap:10px; align-items:center; margin-bottom:30px;}
+  .logo-icon{width:40px; height:40px; background:#E8A0BF; border-radius:12px; display:flex; align-items:center; justify-content:center;}
+  .section-title{font-size:10px; font-weight:800; color:#9ca3af; letter-spacing:1.5px; margin:15px 0 10px 0;}
+  .menu-link{display:flex; gap:12px; padding:10px 12px; border-radius:12px; text-decoration:none; color:#6b7280; font-size:14px; margin-bottom:4px;}
+  .menu-link:hover{background:#FFF7E6;}
+  .menu-link.active{background:#FFF0D5; color:#1a1a2e; font-weight:800;}
+  .topbar{height:64px; background:#fff; border-bottom:1px solid #eee; display:flex; align-items:center; justify-content:space-between; padding:0 30px;}
+  .content{padding:30px; background:#FFF7E6; min-height:calc(100vh - 64px);}
+  .badge{background:#F3F4F6; font-size:12px; padding:6px 12px; border-radius:20px; color:#6b7280;}
+</style>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div>
+      <div class="logo">
+        <div class="logo-icon">💄</div>
+        <div><div style="font-weight:800; color:#1a1a2e;">Ctrl Store</div><div style="font-size:11px; color:#9ca3af;">Administrador</div></div>
+      </div>
+
+      <div class="section-title">PRINCIPAL</div>
+      <a routerLink="/dashboard" routerLinkActive="active" class="menu-link">🏠 Dashboard</a>
+      <a routerLink="/reportes" routerLinkActive="active" class="menu-link">📊 Reportes</a>
+      <a routerLink="/ventas" routerLinkActive="active" class="menu-link">💰 Ventas</a>
+      <a routerLink="/pedidos" routerLinkActive="active" class="menu-link">📦 Pedidos</a>
+      <a routerLink="/categorias" routerLinkActive="active" class="menu-link">🏷️ Categorías</a>
+
+      <div class="section-title">GESTIÓN DE TIENDA</div>
+      <a routerLink="/compras" routerLinkActive="active" class="menu-link">🛒 Compras</a>
+      <a routerLink="/proveedores" routerLinkActive="active" class="menu-link">🚚 Proveedores</a>
+      <a routerLink="/productos" routerLinkActive="active" class="menu-link">💄 Producto</a>
+    </div>
+    <div style="border-top:1px solid #eee; padding-top:15px;">
+      <a routerLink="/configuracion" class="menu-link">⚙️ Configuración</a>
+      <a class="menu-link" style="color:#E8A0BF;">🚪 Cerrar Sesión</a>
+    </div>
+  </aside>
+
+  <main style="flex:1;">
+    <div class="topbar">
+      <div style="font-weight:800; color:#1a1a2e;">💄 Home</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="badge">Administrador</span>
+        <div style="width:32px; height:32px; background:#E8A0BF; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:12px;">AD</div>
+      </div>
+    </div>
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
+<!-- ================= FIN app.html ================= -->

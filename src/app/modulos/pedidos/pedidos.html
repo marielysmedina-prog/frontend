@@ -1,0 +1,151 @@
+<div class="pedidos-page">
+  <div class="header">
+    <div><h1>📦 Pedidos</h1><p>Gestión de envíos nacionales • COP - Pesos colombianos</p></div>
+    <button class="btn-primary" (click)="abrirModal()">+ Nuevo Pedido</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>📦</span><div><small>NUEVOS</small><b>{{nuevos}}</b></div></div>
+    <div class="stat"><span>⚙️</span><div><small>PREPARANDO</small><b>{{preparando}}</b></div></div>
+    <div class="stat"><span>✅</span><div><small>LISTOS</small><b>{{listos}}</b></div></div>
+    <div class="stat"><span>🚚</span><div><small>ENTREGADOS</small><b>{{entregados}}</b></div></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-big">🔍 <input [(ngModel)]="busqueda" (ngModelChange)="onBuscar()" placeholder="Buscar por ID, cliente, teléfono, dirección, ciudad..."></div>
+    <div class="filters">
+      <button [class.on]="filtroTipo==='Todos'" (click)="filtroTipo='Todos'; onBuscar()">Todos</button>
+      <button [class.on]="filtroTipo==='En línea'" (click)="filtroTipo='En línea'; onBuscar()">En línea</button>
+      <button [class.on]="filtroTipo==='Mostrador'" (click)="filtroTipo='Mostrador'; onBuscar()">Mostrador</button>
+      <select [(ngModel)]="filtroVendedor" (change)="onBuscar()"><option value="Todos">Todos vendedores</option><option value="Admin">Admin</option><option value="Maria">Maria</option><option value="Jose">Jose</option></select>
+      <select [(ngModel)]="filtroEstado" (change)="onBuscar()"><option value="Todos">Todos estados</option><option value="Nuevo">Nuevo</option><option value="Preparando">Preparando</option><option value="Listo">Listo</option><option value="Entregado">Entregado</option></select>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="t-head-info"><b>{{filtrados.length}} pedidos</b> encontrados <span *ngIf="busqueda">para "{{busqueda}}"</span> <button *ngIf="busqueda||filtroTipo!=='Todos'||filtroVendedor!=='Todos'||filtroEstado!=='Todos'" (click)="limpiar()">limpiar filtros</button></div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>ID</th><th>CLIENTE / CONTACTO</th><th>DIRECCIÓN COMPLETA</th><th>CANAL</th><th>ARTÍCULOS</th><th>TOTAL</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let p of filtrados">
+            <td class="id">#{{p.id}}</td>
+            <td><div class="cli"><span class="av">{{p.iniciales}}</span><div><b>{{p.cliente}}</b><small>{{p.telefono}} • {{p.email}}</small></div></div></td>
+            <td class="dir"><b>{{p.ciudad}} - {{p.departamento}}</b><small>{{p.direccion}} {{p.barrio?'- '+p.barrio:''}} • CP {{p.codigoPostal}}</small></td>
+            <td><span class="chip" [class.online]="p.tipo==='En línea'">{{p.tipo}}</span></td>
+            <td>{{p.articulos}} items</td>
+            <td class="total">{{p.total | currency:'COP':'symbol':'1.0-0'}}</td>
+            <td><span class="estado" [ngClass]="(p.estado || 'nuevo').toLowerCase()">{{p.estado}}</span></td>
+            <td class="acts"><button class="b-ver" (click)="ver(p)">👁️</button><button class="b-edit" (click)="editar(p)">✏️</button><button class="b-del" (click)="eliminar(p)">🗑️</button></td>          
+          </tr>
+          <tr *ngIf="filtrados.length===0"><td colspan="8" class="empty">No encontramos pedidos 😕 <br><small *ngIf="pedidos.length===0">Tu tabla pedidos está vacía, crea uno con + Nuevo Pedido</small><small *ngIf="pedidos.length>0">Prueba con "Limpiar filtros"</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODAL CARRITO - NUEVO / EDITAR -->
+  <div class="overlay" *ngIf="mostrarModal" (click)="cerrarModal()">
+    <div class="modal-pro" (click)="$event.stopPropagation()">
+      <div class="m-head"><div><h3>{{editando?'Editar':'Nuevo'}} Pedido con Envío</h3><p>Carrito + datos de envío</p></div><button class="x" (click)="cerrarModal()">✕</button></div>
+      
+      <div class="m-body">
+        <div class="section section-carrito">
+          <h4>🛒 Buscar producto</h4>
+          <div class="row row-carrito">
+            <div class="busca-wrap">
+              <label>Buscar por código o nombre *</label>
+              <input class="inp" [(ngModel)]="busquedaProd" (ngModelChange)="onBuscarProducto()" placeholder="Ej: 001 o Arroz...">
+              <div class="sugs-box" *ngIf="productosFiltrados.length>0">
+                <div *ngFor="let pr of productosFiltrados" (click)="productoSeleccionado=pr; seleccionarProducto()">
+                  <b>{{pr.nombre || pr.nombre_producto}}</b> <span>{{pr.codigo||pr.id_productos||pr.id}} • {{(pr.precio_venta||pr.precio) | currency:'COP':'symbol':'1.0-0'}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="cant-wrap">
+              <label>Cantidad</label>
+              <input class="inp" type="number" min="1" [(ngModel)]="cantidadProd">
+            </div>
+            <div class="add-wrap">
+              <button class="btn-add" (click)="agregarAlCarrito()">+ Agregar</button>
+            </div>
+          </div>
+
+          <div class="carrito-box" *ngIf="carrito.length>0">
+            <table class="carrito-tabla">
+              <thead><tr><th>Producto</th><th>Precio</th><th>Cant</th><th>Subtotal</th><th></th></tr></thead>
+              <tbody>
+                <tr *ngFor="let c of carrito; let i=index">
+                  <td><b>{{c.nombre}}</b><small>{{c.codigo}}</small></td>
+                  <td>{{c.precio | currency:'COP':'symbol':'1.0-0'}}</td>
+                  <td>{{c.cantidad}}</td>
+                  <td><b>{{c.subtotal | currency:'COP':'symbol':'1.0-0'}}</b></td>
+                  <td><button class="btn-del" (click)="quitarDelCarrito(i)">✕</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="carrito-vacio" *ngIf="carrito.length===0">Carrito vacío - busca un producto</div>
+
+          <div class="ticket"><div><span>Subtotal productos ({{nuevo.articulos}} items)</span><b>{{nuevo.subtotal | currency:'COP':'symbol':'1.0-0'}}</b></div><div><span>Envío</span><b>{{nuevo.costoEnvio | currency:'COP':'symbol':'1.0-0'}}</b></div><hr><div class="tot"><span>Total a pagar</span><b>{{nuevo.total | currency:'COP':'symbol':'1.0-0'}}</b></div></div>
+        </div>
+
+        <div class="section"><h4>👤 Datos del cliente</h4>
+          <div class="row"><div><label>Nombre completo *</label><input class="inp" [(ngModel)]="nuevo.cliente"></div><div><label>Cédula / NIT</label><input class="inp" [(ngModel)]="nuevo.documento"></div></div>
+          <div class="row"><div><label>Teléfono / WhatsApp *</label><input class="inp" [(ngModel)]="nuevo.telefono"></div><div><label>Email</label><input class="inp" [(ngModel)]="nuevo.email"></div></div>
+        </div>
+
+        <div class="section"><h4>📍 Dirección de envío</h4>
+          <label>Dirección completa *</label><input class="inp" [(ngModel)]="nuevo.direccion">
+          <div class="row"><div><label>Barrio / Vereda</label><input class="inp" [(ngModel)]="nuevo.barrio"></div><div><label>Código Postal</label><input class="inp" [(ngModel)]="nuevo.codigoPostal"></div></div>
+          <div class="row">
+            <div>
+              <label>Departamento *</label>
+              <select class="inp" [(ngModel)]="nuevo.departamento" (change)="onDepartamentoChange()">
+                <option value="">Seleccione</option>
+                <option *ngFor="let d of departamentos" [value]="d">{{d}}</option>
+              </select>
+            </div>
+            <div>
+              <label>Ciudad *</label>
+              <select class="inp" [(ngModel)]="nuevo.ciudad">
+                <option value="">Seleccione ciudad</option>
+                <option *ngFor="let c of ciudades" [value]="c">{{c}}</option>
+              </select>
+            </div>
+          </div>
+          <label>Costo envío (COP)</label><input class="inp" type="number" [(ngModel)]="nuevo.costoEnvio" (ngModelChange)="calcularTotalCarrito()">
+          <label>Estado</label><div class="est-btns"><button *ngFor="let e of estados" [class.on]="nuevo.estado===e" (click)="nuevo.estado=e">{{e}}</button></div>
+        </div>
+      </div>
+
+      <div class="m-foot">
+        <button class="btn-ghost" (click)="cerrarModal()">Cancelar</button>
+        <button class="btn-save" (click)="guardar()" [disabled]="guardando">
+          {{guardando ? 'Guardando...' : (editando ? 'Actualizar Pedido' : '💾 Guardar Pedido')}}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL VER -->
+  <div class="overlay" *ngIf="mostrarVer" (click)="cerrarVer()">
+    <div class="modal-pro" (click)="$event.stopPropagation()">
+      <div class="m-head"><h3>Pedido #{{verPedido?.id}} - {{verPedido?.cliente}}</h3><button class="x" (click)="cerrarVer()">✕</button></div>
+      <div class="m-body">
+        <div class="carrito-box">
+          <table class="carrito-tabla">
+            <thead><tr><th>Producto</th><th>Cant</th><th>Subtotal</th></tr></thead>
+            <tbody><tr *ngFor="let c of verCarrito"><td>{{c.nombre}}</td><td>{{c.cantidad}}</td><td>{{c.subtotal | currency:'COP':'symbol':'1.0-0'}}</td></tr></tbody>
+          </table>
+        </div>
+        <div class="ticket" style="margin-top:12px"><div><span>Total</span><b>{{verPedido?.total | currency:'COP':'symbol':'1.0-0'}}</b></div></div>
+      </div>
+      <div class="m-foot">
+        <button type="button" (click)="cerrarVer()" class="btn-ghost">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+</div>

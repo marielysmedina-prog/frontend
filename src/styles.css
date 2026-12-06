@@ -1,1 +1,130 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== MODO OSCURO ESTILO WHATSAPP FINAL - ARREGLADO ===== */
+
+html.dark { background: #111B21 !important; }
+body.dark {
+  background: #111B21 !important;
+  color: #E9EDEF !important;
+}
+
+/* 1. FONDO GENERAL - Quita el rosado/blanco */
+body.dark app-root,
+body.dark .layout,
+body.dark .main,
+body.dark main,
+body.dark .page,
+body.dark .content,
+body.dark .main-content,
+body.dark .dashboard {
+  background: #111B21 !important;
+  color: #E9EDEF !important;
+}
+
+/* 2. SIDEBAR - FIX CTRL STORE INVISIBLE */
+body.dark .sidebar,
+body.dark aside,
+body.dark nav,
+body.dark .menu {
+  background: #111B21 !important;
+  border-right: 1px solid #222D34 !important;
+}
+
+/* Logo Ctrl Store y Administrador */
+body.dark .sidebar .brand,
+body.dark .sidebar .logo,
+body.dark .sidebar h2,
+body.dark .sidebar b,
+body.dark aside b,
+body.dark aside h2 {
+  color: #FFFFFF !important;
+}
+body.dark .sidebar small,
+body.dark .sidebar .role,
+body.dark .sidebar span,
+body.dark aside small,
+body.dark aside span {
+  color: #8696A0 !important;
+}
+
+body.dark .menu-item {
+  color: #AEBAC1 !important;
+}
+body.dark .menu-item.active {
+  background: #2A3942 !important;
+  color: #FFFFFF !important;
+}
+body.dark .menu-item:hover {
+  background: #202C33 !important;
+  color: #FFFFFF !important;
+}
+
+/* 3. HEADER SUPERIOR - FIX PRODUCTO INVISIBLE */
+body.dark header,
+body.dark .topbar,
+body.dark .header {
+  background: #202C33 !important;
+  border-bottom: 1px solid #2A3942 !important;
+}
+body.dark header h1,
+body.dark .topbar h1,
+body.dark .header h1,
+body.dark .page-header h1 {
+  color: #E9EDEF !important;
+}
+
+/* 4. TARJETAS NEGRAS (Ventas, Pedidos, etc) */
+body.dark .card,
+body.dark .stat-card,
+body.dark .kpi-card,
+body.dark .chart-card,
+body.dark .calendar-card,
+body.dark .table-card,
+body.dark .catalog-wrap,
+body.dark .tabla-wrap {
+  background: #202C33 !important;
+  border: 1px solid #2A3942 !important;
+  box-shadow: none !important;
+  color: #E9EDEF !important;
+}
+
+/* Numeros grandes */
+body.dark .card .value,
+body.dark .stat-card .value,
+body.dark .val {
+  color: #FFFFFF !important;
+}
+
+/* 5. TABLAS - proveedor, producto, compras */
+body.dark table { background: #202C33 !important; }
+body.dark th {
+  background: #202C33 !important;
+  color: #8696A0 !important;
+  border-color: #2A3942 !important;
+}
+body.dark td {
+  color: #E9EDEF !important;
+  border-color: #222D34 !important;
+  background: #202C33 !important;
+}
+
+/* 6. INPUTS Y BOTONES */
+body.dark input,
+body.dark select,
+body.dark textarea {
+  background: #2A3942 !important;
+  border-color: #2A3942 !important;
+  color: #E9EDEF !important;
+}
+body.dark .btn-primary {
+  background: #00A884 !important;
+  color: #fff !important;
+}
+
+/* 7. FORZAR QUITAR FONDOS CLAROS RESTANTES */
+body.dark div[style*="background: white"],
+body.dark div[style*="background-color: white"],
+body.dark div[style*="background: #fff"],
+body.dark div[style*="background: #fef"],
+body.dark div[style*="background: #fdf"],
+body.dark div[style*="background: #ffe"] {
+  background: #202C33 !important;
+}

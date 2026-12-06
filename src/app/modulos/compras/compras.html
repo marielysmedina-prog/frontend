@@ -1,0 +1,144 @@
+<div class="page">
+  <h1 class="title">Compras</h1>
+  <p class="sub">Órdenes de compra y reposición de inventario</p>
+
+  <div class="cards-top">
+    <div class="card">
+      <div class="card-title">TOTAL COMPRAS</div>
+      <div class="card-value">${{ totalCompras | number }}</div>
+      <div class="card-sub">Registradas en sistema</div>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <input [(ngModel)]="busqueda" class="input-search" placeholder="🔍 Buscar por ID, proveedor o producto...">
+    <button type="button" class="btn-consultar" (click)="cargarDatos()">🔄 Consultar</button>
+    <button type="button" class="btn-add" (click)="abrirModal()">+ Nueva Compra</button>
+  </div>
+
+  <div class="tabla-wrap">
+    <div class="tabla-header">
+      <b>Lista de Compras ({{ filtradas.length }} resultados)</b>
+    </div>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>FECHA</th>
+          <th>PROVEEDOR</th>
+          <th>PRODUCTO</th>
+          <th class="text-center">CANT.</th>
+          <th class="text-right">TOTAL</th>
+          <th class="text-center">ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of filtradas">
+          <td class="id-compra">{{ c.id_compra }}</td>
+          <td>{{ c.fecha }}</td>
+          <td class="font-bold">{{ c.razon_social }}</td>
+          <td>{{ c.nombre }}</td>
+          <td class="text-center">{{ c.cantidad }}</td>
+          <td class="text-right font-bold">${{ c.total_compra | number }}</td>
+          <td class="actions-cell">
+            <button type="button" class="btn-action btn-edit" (click)="editar(c)">Editar</button>
+            <button type="button" class="btn-action btn-delete" (click)="eliminar(c)">Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="filtradas.length === 0">
+          <td colspan="7" class="empty-state">No hay compras registradas.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div *ngIf="showModal" class="modal-bg" (click)="cerrarModal()">
+  <div class="modal modal-amplio" (click)="$event.stopPropagation()">
+    <div class="modal-head">
+      <b class="modal-title-text">{{ editando ? 'Editar Compra' : 'Nueva Compra' }}</b>
+      <button type="button" class="modal-close" (click)="cerrarModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- 1. ENCABEZADO FIJO -->
+      <div class="grid-cabecera">
+        <div>
+          <label class="form-label">FECHA *</label>
+          <input type="date" [(ngModel)]="form.fecha" class="form-input w-full">
+        </div>
+        <div>
+          <label class="form-label">PROVEEDOR *</label>
+          <select [(ngModel)]="form.id_proveedor" class="form-input w-full">
+            <option value="">— Seleccionar proveedor —</option>
+            <option *ngFor="let p of proveedores" [value]="p.id_proveedor">{{ p.razon_social }}</option>
+          </select>
+        </div>
+      </div>
+
+      <hr class="separator">
+
+      <!-- 2. ZONA DE CARGA RÁPIDA -->
+      <label class="form-label">AGREGAR PRODUCTO A LA LISTA</label>
+      <div class="fila-entrada-rapida">
+        <div class="campo-flex-grow">
+          <select [(ngModel)]="itemTemporal.id_productos" class="form-input w-full">
+            <option value="">— Seleccionar producto —</option>
+            <option *ngFor="let prod of productos" [value]="prod.id_productos">{{ prod.nombre }}</option>
+          </select>
+        </div>
+        <div class="campo-corto">
+          <input type="number" [(ngModel)]="itemTemporal.cantidad" placeholder="Cant." class="form-input w-full">
+        </div>
+        <div class="campo-mediano">
+          <input type="number" [(ngModel)]="itemTemporal.precio_compra" placeholder="Precio Compra" class="form-input w-full">
+        </div>
+        <div class="campo-boton">
+          <button type="button" class="btn-agregar-item" (click)="agregarProductoDetalle()">+</button>
+        </div>
+      </div>
+
+      <!-- 3. TABLA DINÁMICA -->
+      <div class="tabla-dinamica-wrap">
+        <table class="tabla-detalles">
+          <thead>
+            <tr><th>PRODUCTO</th><th class="text-center">CANT.</th><th class="text-right">PRECIO UNIT.</th><th class="text-right">SUBTOTAL</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of detallesCompra; let i = index">
+              <td>{{ d.nombre }}</td>
+              <td class="text-center">{{ d.cantidad }}</td>
+              <td class="text-right">${{ d.precio_compra | number }}</td>
+              <td class="text-right font-bold">${{ calcularSubtotalLinea(d) | number }}</td>
+              <td class="text-center"><button type="button" class="btn-eliminar-fila" (click)="quitarDetalle(i)">🗑️</button></td>
+            </tr>
+            <tr *ngIf="detallesCompra.length === 0">
+              <td colspan="5" class="empty-state-tabla">Aún no hay productos agregados. Usa la fila de arriba para ir agregando.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4. PIE - TOTALES -->
+      <div class="zona-totales">
+        <div class="totales-grid">
+          <div>
+            <label class="form-label">IVA (%)</label>
+            <input type="number" [(ngModel)]="form.iva" (input)="recalcularTotalGeneral()" class="form-input w-full">
+          </div>
+          <div>
+            <label class="form-label text-destacado">TOTAL COMPRA</label>
+            <input type="number" [(ngModel)]="form.total_compra" readonly class="form-input w-full input-readonly input-total-grande">
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal btn-cancel" (click)="cerrarModal()">Cancelar</button>
+        <button type="button" class="btn-modal btn-save" (click)="guardar()">Guardar Compra</button>
+      </div>
+      <p *ngIf="mensaje" class="form-message">{{ mensaje }}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-branding">
+      <div class="brand-content">
+        <div class="logo-circle"><span>🛒</span></div>
+        <h1>MiniMarket</h1><h2>PRO</h2>
+        <p>Sistema de gestión integral para tu negocio</p>
+        <div class="features">
+          <div><span>✓</span> Control de Ventas</div>
+          <div><span>✓</span> Inventario en tiempo real</div>
+          <div><span>✓</span> Reportes inteligentes</div>
+        </div>
+      </div><div class="wave"></div>
+    </div>
+
+    <div class="login-form-side">
+      <!-- ===== VISTA LOGIN ===== -->
+      <div *ngIf="vista==='login'">
+        <div class="form-header"><h3>Bienvenido de nuevo</h3><p>Ingresa tus credenciales para continuar</p></div>
+        <form (ngSubmit)="ingresar()" class="form">
+          <div class="input-group"><label>Usuario / Correo</label>
+            <div class="input-wrapper"><span class="icon">👤</span>
+            <input type="text" [(ngModel)]="email" name="email" placeholder="Ej: admin" required></div></div>
+          <div class="input-group"><label>Contraseña</label>
+            <div class="input-wrapper"><span class="icon">🔒</span>
+            <input [type]="verClave ? 'text' : 'password'" [(ngModel)]="clave" name="clave" placeholder="••••••••" required>
+            <span class="eye" (click)="toggleClave()">{{ verClave ? '🙈' : '👁️' }}</span></div></div>
+          <div class="form-options"><label class="remember"><input type="checkbox"> Recordarme</label>
+            <a href="javascript:void(0)" (click)="cambiarVista('recuperar_email')">¿Olvidaste tu contraseña?</a></div>
+          <div class="error-msg" *ngIf="error">{{ error }}</div>
+          <div class="error-msg" *ngIf="exito" style="color:green">{{ exito }}</div>
+          <button type="submit" class="btn-login" [disabled]="cargando"><span *ngIf="!cargando">Ingresar al Sistema →</span><span *ngIf="cargando">Ingresando...</span></button>
+          <p style="text-align:center;margin-top:12px"><a href="javascript:void(0)" (click)="cambiarVista('registro')">¿No tienes cuenta? Registrar nuevo usuario</a></p>
+          <div class="demo-credentials"><strong>Demo:</strong> Usuario: <code>admin</code> / Contraseña: <code>admin123</code></div>
+        </form>
+      </div>
+
+      <!-- ===== VISTA REGISTRO ===== -->
+      <div *ngIf="vista==='registro'">
+        <div class="form-header"><h3>Crear cuenta</h3><p>Llena todos los datos y las 4 preguntas de seguridad</p></div>
+        <form (ngSubmit)="registrarse()" class="form">
+          <div class="input-group"><label>Nombre</label><input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Tu nombre" required></div>
+          <div class="input-group"><label>Correo</label><input type="email" [(ngModel)]="email" name="email2" placeholder="correo@gmail.com" required></div>
+          <div class="input-group"><label>Contraseña</label><input type="password" [(ngModel)]="clave" name="clave2" placeholder="••••••••" required></div>
+          <hr><p><strong>Preguntas de seguridad (para recuperar tu clave)</strong></p>
+          <div class="input-group"><label>1. Ciudad de nacimiento</label><input type="text" [(ngModel)]="ciudad_nacimiento" name="ciudad" placeholder="Ej: Sanare" required></div>
+          <div class="input-group"><label>2. Color favorito</label><input type="text" [(ngModel)]="color_favorito" name="color" placeholder="Ej: Rosado" required></div>
+          <div class="input-group"><label>3. Cédula</label><input type="text" [(ngModel)]="cedula" name="cedula" placeholder="Ej: 12345678" required></div>
+          <div class="input-group"><label>4. Animal favorito</label><input type="text" [(ngModel)]="animal_favorito" name="animal" placeholder="Ej: Perro" required></div>
+          <div class="error-msg" *ngIf="error">{{ error }}</div>
+          <button type="submit" class="btn-login" [disabled]="cargando">{{ cargando ? 'Registrando...' : 'Registrar' }}</button>
+          <p style="text-align:center;margin-top:12px"><a href="javascript:void(0)" (click)="cambiarVista('login')">¿Ya tienes cuenta? Entrar</a></p>
+        </form>
+      </div>
+
+      <!-- ===== VISTA RECUPERAR PASO 1 ===== -->
+      <div *ngIf="vista==='recuperar_email'">
+        <div class="form-header"><h3>Recuperar contraseña</h3><p>Escribe tu correo para responder las preguntas</p></div>
+        <form (ngSubmit)="pedirPreguntas()" class="form">
+          <div class="input-group"><label>Correo</label><input type="email" [(ngModel)]="email" name="email3" placeholder="correo@gmail.com" required></div>
+          <div class="error-msg" *ngIf="error">{{ error }}</div>
+          <button type="submit" class="btn-login">Continuar →</button>
+          <p style="text-align:center;margin-top:12px"><a href="javascript:void(0)" (click)="cambiarVista('login')">Volver al login</a></p>
+        </form>
+      </div>
+
+      <!-- ===== VISTA RECUPERAR PASO 2 ===== -->
+      <div *ngIf="vista==='recuperar_preguntas'">
+        <div class="form-header"><h3>Verifica que eres tú</h3><p>Responde las 4 preguntas. Necesitas acertar 3 de 4</p></div>
+        <form (ngSubmit)="verificar()" class="form">
+          <div class="input-group"><label>1. Ciudad de nacimiento</label><input type="text" [(ngModel)]="ciudad_nacimiento" name="r1" required></div>
+          <div class="input-group"><label>2. Color favorito</label><input type="text" [(ngModel)]="color_favorito" name="r2" required></div>
+          <div class="input-group"><label>3. Cédula</label><input type="text" [(ngModel)]="cedula" name="r3" required></div>
+          <div class="input-group"><label>4. Animal favorito</label><input type="text" [(ngModel)]="animal_favorito" name="r4" required></div>
+          <div class="error-msg" *ngIf="error">{{ error }}</div>
+          <button type="submit" class="btn-login">Verificar respuestas</button>
+          <p style="text-align:center;margin-top:12px"><a href="javascript:void(0)" (click)="cambiarVista('login')">Volver al login</a></p>
+        </form>
+      </div>
+
+      <!-- ===== VISTA RECUPERAR PASO 3 ===== -->
+      <div *ngIf="vista==='recuperar_nueva'">
+        <div class="form-header"><h3>¡Listo! Pon tu clave nueva</h3><p>{{ exito }}</p></div>
+        <form (ngSubmit)="guardarNuevaClave()" class="form">
+          <div class="input-group"><label>Nueva contraseña</label><input type="password" [(ngModel)]="nuevaClave" name="nueva" placeholder="••••••••" required></div>
+          <div class="error-msg" *ngIf="error">{{ error }}</div>
+          <button type="submit" class="btn-login">Guardar clave nueva</button>
+        </form>
+      </div>
+
+      <div class="footer-form">© 2026 MiniMarket Pro - Sanare, Lara</div>
+    </div>
+  </div>
+</div>

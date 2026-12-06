@@ -1,0 +1,64 @@
+<div class="page">
+  <h1 class="title">Categorías</h1>
+  <p class="sub">Gestión y clasificación de productos para inventario</p>
+
+  <div class="cards-top">
+    <div class="card">
+      <div class="card-title">TOTAL CATEGORÍAS</div>
+      <div class="card-value">{{ categorias.length }}</div>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <input [(ngModel)]="busqueda" class="input-search" placeholder="🔍 Buscar categoría...">
+    <button type="button" (click)="cargarCategorias()" class="btn-actualizar">🔄 Actualizar</button>
+    <button type="button" (click)="abrirModalCrear()" class="btn-nueva">+ Nueva Categoría</button>
+  </div>
+
+  <div class="tabla-wrap">
+    <div class="tabla-header">
+      <b>Lista de Categorías ({{ filtradas.length }} resultados)</b>
+    </div>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="th-nombre">NOMBRE</th>
+          <th class="th-acciones">ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filtradas" class="fila">
+          <td class="td-nombre">{{ item.nombre_categoria || item.nombre }}</td>
+          <td class="td-acciones">
+            <button type="button" (click)="abrirModalEditar(item)" class="btn-editar">✏️ Editar</button>
+            <button type="button" (click)="eliminar(item)" class="btn-eliminar">🗑️ Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="filtradas.length === 0">
+          <td colspan="2" class="sin-datos">No se encontraron categorías.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal -->
+<div *ngIf="showModal" class="modal-bg" (click)="cerrarModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-head">
+      <b class="modal-titulo">{{ editando ? 'Editar Categoría' : 'Nueva Categoría' }}</b>
+      <button type="button" (click)="cerrarModal()" class="btn-cerrar">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <label class="label">NOMBRE DE LA CATEGORÍA *</label>
+      <input type="text" [(ngModel)]="form.nombre_categoria" placeholder="Ej. Maquillaje, Cuidado Facial..." class="input-modal">
+
+      <div class="modal-botones">
+        <button type="button" (click)="cerrarModal()" class="btn-cancelar">Cancelar</button>
+        <button type="button" (click)="guardar()" class="btn-guardar">Guardar</button>
+      </div>
+      <p *ngIf="mensaje" class="mensaje">{{ mensaje }}</p>
+    </div>
+  </div>
+</div>

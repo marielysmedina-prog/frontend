@@ -1,0 +1,82 @@
+<div class="page">
+  <h1 class="title">Configuración</h1>
+  <p class="sub">Personaliza tu Beauty Studio OS</p>
+
+  <div class="layout">
+    <!-- MENU LATERAL -->
+    <div class="menu">
+      <button class="menu-item" [class.active]="tab==='perfil'" (click)="setTab('perfil')"><span class="ico">👤</span> Mi Perfil <span class="arrow">›</span></button>
+      <button class="menu-item" [class.active]="tab==='tienda'" (click)="setTab('tienda')"><span class="ico">🏪</span> Mi Tienda <span class="arrow">›</span></button>
+      <button class="menu-item" [class.active]="tab==='inventario'" (click)="setTab('inventario')"><span class="ico">📦</span> Inventario <span class="arrow">›</span></button>
+      <button class="menu-item" [class.active]="tab==='usuarios'" (click)="setTab('usuarios')"><span class="ico">👥</span> Usuarios y Roles <span class="arrow">›</span></button>
+      <button class="menu-item" [class.active]="tab==='seguridad'" (click)="setTab('seguridad')"><span class="ico">🔒</span> Seguridad <span class="arrow">›</span></button>
+      <button class="menu-item" [class.active]="tab==='notif'" (click)="setTab('notif')"><span class="ico">🔔</span> Notificaciones <span class="arrow">›</span></button>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="content">
+      <!-- TIENDA -->
+      <div *ngIf="tab==='tienda'" class="card-main">
+        <div class="card-head"><h2>🏪 Información de la Tienda</h2><span class="badge-live">● Activa</span></div>
+        
+        <div class="form-grid">
+          <div class="field"><label>Nombre de la tienda *</label><input [(ngModel)]="form.nombreTienda"></div>
+          <div class="field"><label>NIT / Cédula</label><input [(ngModel)]="form.nit"></div>
+          <div class="field"><label>Email de contacto *</label><input [(ngModel)]="form.email"></div>
+          <div class="field"><label>Teléfono / WhatsApp</label><input [(ngModel)]="form.telefono"></div>
+          <div class="field full"><label>Dirección</label><input [(ngModel)]="form.direccion"></div>
+        </div>
+
+        <h3 class="section">Moneda y Facturación</h3>
+        <div class="form-grid">
+          <div class="field"><label>Moneda</label><select [(ngModel)]="form.moneda"><option>COP - Peso Colombiano</option><option>USD - Dólar</option></select></div>
+          <div class="field"><label>IVA por defecto (%)</label><input type="number" [(ngModel)]="form.iva"></div>
+        </div>
+
+        <div class="actions"><button class="btn-cancel">Cancelar</button><button class="btn-save" (click)="guardar()">Guardar Cambios ✨</button></div>
+      </div>
+
+      <!-- INVENTARIO -->
+      <div *ngIf="tab==='inventario'" class="card-main">
+        <div class="card-head"><h2>📦 Reglas de Inventario</h2></div>
+        <div class="alert-box">⚠️ Cuando un producto baje de <b>{{form.alertaStock}} unidades</b>, te avisaremos automáticamente</div>
+        <div class="form-grid">
+          <div class="field"><label>Cantidad mínima de alerta global</label><input type="number" [(ngModel)]="form.alertaStock"></div>
+          <div class="field"><label>Método de valoración</label><select><option>Promedio Ponderado</option><option>PEPS / FIFO</option></select></div>
+        </div>
+        <div class="actions"><button class="btn-save" (click)="guardar()">Guardar Reglas</button></div>
+      </div>
+
+      <!-- PERFIL -->
+      <div *ngIf="tab==='perfil'" class="card-main">
+        <div class="card-head"><h2>👤 Mi Perfil</h2></div>
+        <div class="profile-top"><div class="avatar">BG</div><div><b>Beauty Glam Admin</b><div class="muted">admin@beautyglam.com.co</div><span class="role">Propietaria</span></div><button class="btn-edit">Cambiar foto</button></div>
+        <div class="form-grid">
+          <div class="field"><label>Nombre completo</label><input value="Beauty Glam Admin"></div>
+          <div class="field"><label>Email</label><input value="admin@beautyglam.com.co"></div>
+        </div>
+        <div class="actions"><button class="btn-save" (click)="guardar()">Actualizar Perfil</button></div>
+      </div>
+
+      <!-- USUARIOS -->
+      <div *ngIf="tab==='usuarios'" class="card-main">
+        <div class="card-head"><h2>👥 Usuarios y Roles</h2><button class="btn-add">+ Invitar Usuario</button></div>
+        <div class="user-list">
+          <div class="user-row"><div class="u-avatar">AT</div><div class="u-info"><b>Ana Torres</b><span>Cajera · ana@beauty.com</span></div><span class="tag green">Activa</span></div>
+          <div class="user-row"><div class="u-avatar">CR</div><div class="u-info"><b>Carlos Ruiz</b><span>Inventario · carlos@beauty.com</span></div><span class="tag green">Activa</span></div>
+        </div>
+      </div>
+
+      <!-- SEGURIDAD & NOTIF - ARREGLADO -->
+      <div *ngIf="tab==='seguridad' || tab==='notif'" class="card-main">
+        <div class="card-head"><h2>{{tab==='seguridad' ? '🔒 Seguridad' : '🔔 Notificaciones'}}</h2></div>
+        <div class="toggle-list">
+          <div class="toggle-row"><div><b>Notificaciones por Email</b><p>Recibe alertas de stock bajo</p></div><label class="switch"><input type="checkbox" [(ngModel)]="form.notifEmail"><span></span></label></div>
+          <div class="toggle-row"><div><b>Notificaciones por WhatsApp</b><p>Alertas directas a tu celular</p></div><label class="switch"><input type="checkbox" [(ngModel)]="form.notifWhatsApp"><span></span></label></div>
+          <div class="toggle-row" style="background:#f5f3ff; margin:0 -24px; padding:18px 24px; border-radius:12px;"><div><b>🌙 Modo Oscuro</b><p>Actívalo para trabajar de noche - ¡Ya funciona!</p></div><label class="switch"><input type="checkbox" [(ngModel)]="form.modoOscuro" (change)="onToggleDark()"><span></span></label></div>
+        </div>
+        <div class="actions"><button class="btn-save" (click)="guardar()">Guardar Preferencias</button></div>
+      </div>
+    </div>
+  </div>
+</div>

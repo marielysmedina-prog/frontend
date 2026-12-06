@@ -1,0 +1,26 @@
+.page{background:#D6F5E2; min-height:100vh; padding:24px; font-family:Arial, sans-serif;}
+.title{font-size:24px; font-weight:900; color:#1a1a2e; margin:0;}
+.sub{font-size:13px; color:#6b7280; margin:4px 0 20px 0;}
+.cards-top{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:16px;}
+.cards-bottom{margin-bottom:20px;}
+.card{background:#fff; border-radius:16px; padding:18px; display:flex; justify-content:space-between; align-items:center; border:1px solid #eef2ff; box-shadow:0 1px 2px rgba(0,0,0,0.05);}
+.card-title{font-size:10px; font-weight:800; color:#9ca3af; letter-spacing:0.8px;}
+.card-value{font-size:24px; font-weight:900; color:#1a1a2e; margin-top:4px;}
+.card-sub{font-size:12px; color:#9ca3af; margin-top:2px;}
+.card-icon{width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px;}
+.pink{background:#FFF0F6;} .green{background:#E8FFF0;} .purple{background:#F3E8FF;} .green-light{background:#DCFCE7;}
+.tabla-wrap{background:#fff; border-radius:16px; border:1px solid #eef2ff; overflow:hidden;}
+.tabla-header{padding:16px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3f4f6;}
+.btn-add{background:#D8A0C8; color:#fff; border:none; padding:10px 22px; border-radius:22px; font-weight:800; cursor:pointer;}
+.tabla{width:100%; border-collapse:collapse;}
+.tabla th{font-size:11px; color:#9ca3af; text-align:left; padding:14px 16px; font-weight:800; border-bottom:1px solid #f3f4f6;}
+.tabla td{padding:14px 16px; font-size:13px; border-bottom:1px solid #f8fafc;}
+.id{color:#6b7cff; font-weight:800;}
+.muted{color:#6b7280;}
+.badge{background:#f3e8ff; padding:5px 12px; border-radius:20px; font-size:11px; font-weight:700;}
+.modal-bg{position:fixed; inset:0; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:9999;}
+.modal{background:#fff; width:520px; border-radius:20px; overflow:hidden;}
+.modal-head{padding:20px; display:flex; justify-content:space-between; font-weight:900; border-bottom:1px solid #f3f4f6;}
+.x{border:none; background:#f3f4f6; width:28px; height:28px; border-radius:8px; cursor:pointer;}
+.modal-body{padding:20px;}
+.btn-save{width:100%; background:#D8A0C8; color:#fff; border:none; padding:12px; border-radius:12px; font-weight:900; margin-top:12px; cursor:pointer;}

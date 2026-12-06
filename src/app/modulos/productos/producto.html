@@ -1,0 +1,105 @@
+<div class="page">
+  <h1 class="title">Productos</h1>
+  <p class="sub">Catálogo de maquillaje, cosméticos y cuidado personal</p>
+
+  <div class="cards-top">
+    <div class="card"><div><div class="kpi">TOTAL PRODUCTOS</div><div class="val">{{productos.length}}</div><div class="hint">En catálogo</div></div><div class="icon">💄</div></div>
+    <div class="card"><div><div class="kpi">STOCK TOTAL</div><div class="val">{{productos.length}}</div><div class="hint">Unidades disponibles</div></div><div class="icon box">📦</div></div>
+    <div class="card"><div><div class="kpi">VALOR INVENTARIO</div><div class="val">{{productos.length}}</div><div class="hint">Costo total</div></div><div class="icon money">💵</div></div>
+  </div>
+
+  <div class="catalog-wrap">
+    <div class="catalog-header">
+      <b>Catálogo de Productos</b>
+      <div style="display:flex; gap:10px;">
+        <input class="input" placeholder="Buscar..." [(ngModel)]="busqueda" (input)="onBuscar()" style="width:200px;">
+        <button class="btn-add" (click)="cargar()" style="background:#6c757d;">🔄 Consultar</button>
+        <button class="btn-add" (click)="abrirModal()">+ Agregar Producto</button>
+      </div>
+    </div>
+
+    <div id="tabla">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Código</th>
+              <th>Categoría</th>
+              <th>Precio Venta</th>
+              <th>Stock</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let prod of filtrados">
+              <td>{{ prod.nombre }}</td>
+              <td>{{ prod.codigo }}</td>
+              <td>{{ prod.categoria }}</td>
+              <td>$ {{ prod.precio_venta || prod.precio }}</td>
+              <td><span [class]="getStockClass(prod.stock)">{{ prod.stock }}</span></td>
+              <td>
+                <button class="btn-edit" (click)="editar(prod)">✏️ Editar</button>
+                <button class="btn-edit" style="background-color: #d33; color: white; margin-left: 5px;" (click)="eliminar(prod)">
+                  🗑️ Eliminar
+                </button>
+              </td>  
+            </tr>
+            <tr *ngIf="filtrados.length===0"><td colspan="6" style="text-align:center; padding:20px;">No hay productos</td></tr>
+          </tbody>
+        </table>  
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div *ngIf="mostrarModal" class="modal-bg" (click)="cerrarModal()">
+  <div class="modal-large" (click)="$event.stopPropagation()">
+    <div class="modal-head">
+      <span>{{ editando ? 'Editar Producto' : 'Nuevo Producto' }}</span>
+      <button class="x" (click)="cerrarModal()">✕</button>
+    </div>
+    <hr>
+    
+    <div class="modal-body">
+      <label class="label">Nombre del producto *</label>
+      <input class="input" placeholder="Ej. Foundation Líquida HD" [(ngModel)]="nuevo.nombre">
+
+      <label class="label">Código / Referencia *</label>
+      <input class="input" placeholder="Ej. FND-HD-001" [(ngModel)]="nuevo.codigo">
+      
+      <label class="label">Categoría</label>
+      <input class="input" placeholder="Ej. Maquillaje" [(ngModel)]="nuevo.categoria">
+
+      <h3 class="section-title">Precios</h3>
+      <div class="row-2">
+        <div class="col">
+          <label class="label">Precio de compra (Definido por Compras)</label>
+          <div class="input-icon"><span>$</span><input type="number" placeholder="0" [(ngModel)]="nuevo.precio_compra" disabled style="background: #f0f0f0; cursor: not-allowed;"></div>
+        </div>
+        <div class="col">
+          <label class="label">Precio de venta *</label>
+          <div class="input-icon"><span>$</span><input type="number" placeholder="0" [(ngModel)]="nuevo.precio_venta"></div>
+        </div> 
+      </div> 
+
+      <h3 class="section-title">Inventario</h3>
+      <div class="row-2">
+        <div class="col">
+          <label class="label">Stock (Definido por Compras)</label>
+          <input type="number" class="input" placeholder="0" [(ngModel)]="nuevo.stock" disabled style="background: #f0f0f0; cursor: not-allowed;">
+        </div>
+        <div class="col">
+          <label class="label">Descripción</label>
+          <input class="input" placeholder="Opcional" [(ngModel)]="nuevo.descripcion">
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="cerrarModal()">Cancelar</button>
+        <button class="btn-save" (click)="guardar()">{{ editando ? 'Actualizar' : 'Guardar Producto' }}</button>
+      </div>
+    </div> 
+  </div> 
+</div>

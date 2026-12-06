@@ -1,0 +1,82 @@
+<div class="rep-page">
+  <!-- PISO 1: BANNER DE DUEÑA -->
+  <div class="hero" [class.perdida]="kpi.ganancia < 0">
+    <div>
+      <small>✨ RESUMEN DE TU TIENDA</small>
+      <h1>{{ fraseGanancia }}</h1>
+      <p>{{ desde }} al {{ hasta }} • {{ kpi.transacciones }} ventas realizadas</p>
+    </div>
+    <div class="hero-num">
+      <small>GANANCIA NETA</small>
+      <h2>${{ kpi.ganancia | number }}</h2>
+      <span class="badge" [class.bad]="kpi.margen < 0">{{ kpi.margen }}% margen</span>
+    </div>
+  </div>
+
+  <!-- FILTROS RÁPIDOS -->
+  <div class="filtros">
+    <div class="pills">
+      <button [class.active]="periodoActivo==='hoy'" (click)="setPeriodo('hoy')">Hoy</button>
+      <button [class.active]="periodoActivo==='semana'" (click)="setPeriodo('semana')">Últimos 7 días</button>
+      <button [class.active]="periodoActivo==='mes'" (click)="setPeriodo('mes')">Este Mes</button>
+    </div>
+    <div class="fechas">
+      <input type="date" [(ngModel)]="desde">
+      <span>→</span>
+      <input type="date" [(ngModel)]="hasta">
+      <button (click)="cargar()" class="btn-filtrar">Filtrar</button>
+      <button (click)="exportar()" class="btn-export">⬇ Exportar</button>
+    </div>
+  </div>
+
+  <!-- PISO 2: 4 TARJETAS -->
+  <div class="kpis">
+    <div class="kpi verde"><small>💰 INGRESOS</small><h2>${{ kpi.ingresos | number }}</h2><p>Todo lo que vendiste</p></div>
+    <div class="kpi rojo"><small>🛒 GASTOS</small><h2>${{ kpi.gastos | number }}</h2><p>Todo lo que compraste</p></div>
+    <div class="kpi azul"><small>🧾 TICKET PROMEDIO</small><h2>${{ kpi.ticket | number }}</h2><p>Promedio por venta</p></div>
+    <div class="kpi morado"><small>🏛️ IVA 19%</small><h2>${{ kpi.iva | number }}</h2><p>Impuesto generado</p></div>
+  </div>
+
+  <!-- PISO 3: GRÁFICA DE BARRAS -->
+  <div class="card-grande">
+    <h3>📈 Ingresos vs Gastos por día</h3>
+    <p class="sub">Verde = vendiste, Rojo = gastaste</p>
+    <div class="grafica" *ngIf="tendencia.length">
+      <div class="col" *ngFor="let t of tendencia">
+        <div class="barras">
+          <div class="bar ing" [style.height.%]="(t.ingresos / maxValor * 100)" [title]="'Ingresos $'+t.ingresos"></div>
+          <div class="bar gas" [style.height.%]="(t.gastos / maxValor * 100)" [title]="'Gastos $'+t.gastos"></div>
+        </div>
+        <span class="dia">{{ t.dia }}</span>
+      </div>
+    </div>
+    <div *ngIf="!tendencia.length" style="text-align:center; padding:20px; color:#999;">Sin datos en este rango</div>
+    <div class="leyenda"><span><i class="dot verde"></i> Ingresos</span><span><i class="dot rojo"></i> Gastos</span></div>
+  </div>
+
+  <!-- PISO 4: 2 COLUMNAS -->
+  <div class="dos-col">
+    <div class="card">
+      <h3>🏆 Top 5 Más Vendidos</h3>
+      <div *ngFor="let p of topProductos; let i = index" class="fila-top">
+        <span class="pos">{{ i+1 }}</span>
+        <div style="flex:1"><b>{{ p.nombre }}</b><br><small>{{ p.categoria }} • Stock: {{ p.stock }}</small></div>
+        <b>${{ p.precio_venta | number }}</b>
+      </div>
+      <div *ngIf="!topProductos.length" style="color:#999; text-align:center;">Aún no hay productos</div>
+    </div>
+
+    <div class="card">
+      <h3>⚠️ Alerta de Stock - ¡Pide ya!</h3>
+      <div *ngFor="let a of alertas" class="fila-alerta">
+        <span>🔴</span><b style="flex:1">{{ a.nombre }}</b><span class="stock-bajo">Quedan {{ a.stock }}</span>
+      </div>
+      <div *ngIf="!alertas.length" style="color:#22c55e; text-align:center; font-weight:700;">✅ Todo bien, no tienes productos por agotarse</div>
+      <hr>
+      <h3 style="margin-top:10px;">📦 Por Categoría</h3>
+      <div *ngFor="let c of categorias" class="fila-cat">
+        <span>{{ c.categoria }}</span><span>{{ c.num_productos }} productos • Stock {{ c.stock_total }}</span>
+      </div>
+    </div>
+  </div>
+</div>

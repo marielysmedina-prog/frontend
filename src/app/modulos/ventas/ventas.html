@@ -1,0 +1,147 @@
+<div class="ventas-page">
+  <div class="top">
+    <h1>Ventas</h1>
+    <p>Registro de todas las transacciones</p>
+  </div>
+
+  <!-- Tarjetas Resumen -->
+  <div class="cards">
+    <div class="card">
+      <div class="head">
+        <div><small>VENTAS HOY</small><h2>${{ ventasHoy | number }}</h2></div>
+        <div class="icon pink">💗</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="head">
+        <div><small>VENTAS DEL MES</small><h2>${{ ventasMes | number }}</h2></div>
+        <div class="icon blue">📊</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="head">
+        <div><small>TRANSACCIONES</small><h2>{{ totalTransacciones }}</h2></div>
+        <div class="icon green">✅</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="head">
+        <div><small>TICKET PROMEDIO</small><h2>${{ ticketPromedio | number:'1.0-0' }}</h2></div>
+        <div class="icon orange">🎯</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Búsqueda, Consultar y Botón Nueva Venta -->
+  <div class="search-bar-container">
+    <input type="text" [(ngModel)]="filtro" (input)="filtrar()" placeholder="Buscar por cédula, cliente, fecha o detalle..." class="search-input">
+    <button (click)="consultar()" class="btn-consultar">Consultar</button>
+    <button class="btn-nueva" (click)="abrirModal()">+ Nueva Venta</button>
+  </div>
+
+  <!-- Tabla de Transacciones -->
+  <div class="table-card">
+    <div class="table-head">
+      <h3>Transacciones Recientes</h3>
+    </div>
+    <div class="tabla">
+      <div class="th">
+        <span>ID</span><span>FECHA</span><span>CLIENTE</span><span>PRODUCTOS</span><span>CANT.</span><span>TOTAL</span><span>ACCIONES</span>
+      </div>
+      <div class="tr" *ngFor="let v of ventasFiltradas">
+        <span class="id">{{ v.id_venta || v.id }}</span>
+        <span>{{ v.fecha }}</span>
+        <span class="cli">{{ v.cliente }}</span>
+        <span class="prod">{{ v.detalle }}</span>
+        <span class="cant">{{ v.cantidad_total }}</span>
+        <span class="tot">${{ v.total | number }}</span>
+        <span class="actions">
+          <button (click)="editarVenta(v)" class="btn-tabla-editar">Editar</button>
+          <button (click)="verVenta(v)" class="btn-tabla-ver">Ver</button>
+          <button (click)="eliminarVenta(v)" class="btn-tabla-eliminar">Eliminar</button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REALIZAR VENTA -->
+  <div class="bg" *ngIf="mostrarModal" (click)="cerrarModal()"></div>
+  <div class="modal-ventas" *ngIf="mostrarModal">
+    <h3>Realizar Venta</h3>
+    
+    <label>Cliente *</label>
+    <input [(ngModel)]="cliente" placeholder="Ej: Maria Garcia" class="form-input">
+
+    <div class="modal-grid-2">
+      <div>
+        <label>ID / Cédula (opcional)</label>
+        <input [(ngModel)]="cedula" placeholder="12345678" class="form-input">
+      </div>
+      <div>
+        <label>Teléfono (opcional)</label>
+        <input [(ngModel)]="telefono" placeholder="3001234567" class="form-input">
+      </div>
+    </div>
+
+    <label style="margin-top: 10px;">Dirección (opcional)</label>
+    <input [(ngModel)]="direccion" placeholder="Calle 10 # 5-20" class="form-input">
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+      <!-- Columna Izquierda: Buscador de Productos -->
+      <div>
+        <b>Lista de Productos</b>
+        <input placeholder="Buscar..." [(ngModel)]="busquedaProd" (input)="onBuscarProd()" class="form-input" style="margin: 8px 0;">
+        <div class="carrito-box">
+          <div *ngFor="let p of filtradosProductos" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid #f5f5f5; background: white; margin-bottom: 4px; border-radius: 6px;">
+            <div>
+              <b style="font-size: 12px;">{{ p.nombre }}</b><br>
+              <small>${{ p.precio_venta || p.precio | number }}</small>
+            </div>
+            <button (click)="agregarAlCarrito(p)" class="btn-nueva" style="padding: 5px 10px; font-size: 11px; cursor: pointer;">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Carrito -->
+      <div>
+        <b>Carrito ({{ totalItems }}) - ${{ totalVenta | number }}</b>
+        <div class="carrito-box" style="margin-top: 8px;">
+          <div *ngFor="let item of carrito; let i = index" class="carrito-item">
+            <div>
+              <b style="font-size: 12px;">{{ item.nombre }}</b><br>
+              <small>${{ item.precio_venta | number }} x {{ item.cantidad }} = ${{ item.subtotal | number }}</small>
+            </div>
+            <div style="display: flex; gap: 4px; align-items: center;">
+              <button (click)="cambiarCantidad(item, -1)" style="padding: 2px 6px; cursor: pointer;">-</button> 
+              <span>{{ item.cantidad }}</span> 
+              <button (click)="cambiarCantidad(item, 1)" style="padding: 2px 6px; cursor: pointer;">+</button> 
+              <button (click)="quitarDelCarrito(i)" style="background: #ef4444; color: white; border: none; border-radius: 6px; padding: 2px 6px; cursor: pointer;">X</button>
+            </div>
+          </div>
+          <div *ngIf="carrito.length===0" style="text-align: center; padding: 20px; color: #888;">Carrito vacío</div>
+        </div>
+        <div class="total-caja">TOTAL: ${{ totalVenta | number }}</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 15px;">
+      <button (click)="cerrarModal()" style="flex:1; background:#eee; border:none; padding:10px; border-radius:10px; cursor:pointer;">Cancelar</button>
+      <button (click)="guardarVenta()" style="flex:1; background:#c88bb3; color:white; border:none; padding:10px; border-radius:10px; font-weight:700; cursor:pointer;">Guardar - ${{ totalVenta | number }}</button>
+    </div>
+  </div>
+
+  <!-- MODAL: VER DETALLE DE VENTA -->
+  <div class="bg" *ngIf="mostrarDetalle && ventaSeleccionada" (click)="cerrarDetalle()"></div>
+  <div class="modal-detalle" *ngIf="mostrarDetalle && ventaSeleccionada">
+    <h3>Venta #{{ ventaSeleccionada?.id_venta || ventaSeleccionada?.id }}</h3>
+    <p><b>Fecha:</b> {{ ventaSeleccionada?.fecha }}</p>
+    <p><b>Cliente:</b> {{ ventaSeleccionada?.cliente }}</p>
+    <p><b>Cédula:</b> {{ ventaSeleccionada?.cedula }}</p>
+    <p><b>Dirección:</b> {{ ventaSeleccionada?.direccion }}</p>
+    <p><b>Teléfono:</b> {{ ventaSeleccionada?.telefono }}</p>
+    <p><b>Productos:</b> {{ ventaSeleccionada?.detalle }}</p>
+    <p><b>Cantidad:</b> {{ ventaSeleccionada?.cantidad_total }}</p>
+    <p><b>Total:</b> ${{ ventaSeleccionada?.total }}</p>
+    <button (click)="cerrarDetalle()" class="btn-nueva" style="width: 100%; margin-top: 10px;">Cerrar</button>
+  </div>
+</div>

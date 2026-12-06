@@ -1,0 +1,19 @@
+<div class="sidebar">
+  <div style="padding: 20px; background: #2c3e50; color: white;">
+    <h3 style="margin:0;">{{ nombre }}</h3>
+    <small>{{ rol }}</small>
+  </div>
+
+  <nav style="padding: 20px; display:flex; flex-direction:column; gap:10px;">
+    <a routerLink="/dashboard" style="text-decoration:none;">Dashboard</a>
+    <a routerLink="/productos" style="text-decoration:none;">Productos</a>
+    <a routerLink="/usuarios" style="text-decoration:none;">Usuarios</a>
+    <a routerLink="/ventas" style="text-decoration:none;">Ventas</a>
+  </nav>
+
+  <div style="padding:20px; margin-top:auto;">
+    <button (click)="cerrar()" style="width:100%; padding:10px; background:red; color:white; border:none; cursor:pointer;">
+      Cerrar Sesión
+    </button>
+  </div>
+</div>
